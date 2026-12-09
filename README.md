@@ -4,18 +4,18 @@ A private, multi-stage dinner invitation with birthday PIN verification and Tele
 
 ## Local development
 
-Use Node.js 22. Run `npm install`, copy `.env.example` to `.env.local`, and fill in the values:
+Use Node.js 22 and run `npm install`. Install the Netlify CLI, then use `netlify dev` to run the Vite site together with the invitation function. Make the required environment variables available to Netlify Dev:
 
 - `BIRTHDAY_PIN`: the eight-digit birthday PIN, in DDMMYYYY format (`12081999`).
 - `SESSION_SECRET`: a unique random secret of at least 32 characters. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 - `TELEGRAM_BOT_TOKEN`: your bot token from BotFather.
 - `TELEGRAM_CHAT_ID`: the destination chat ID. Send your bot a message first, then use Telegram's `getUpdates` API privately to find it.
 
-Run `npm run dev` and open the displayed local URL. The development server runs the same API as Vercel; real Telegram credentials are required to complete a restaurant selection. `npm run build` type-checks and builds the frontend.
+The API requires `BIRTHDAY_PIN` and `SESSION_SECRET` to verify the PIN. Real Telegram credentials are also required to complete a restaurant selection. `npm run build` type-checks and builds the frontend.
 
-## Deploy on Vercel
+## Deploy on Netlify
 
-Import this repository as a Vite project, with build command `npm run build` and output directory `dist`. Add the four variables above in Vercel project settings for the desired environments and redeploy. They are server-only: never prefix them with `VITE_`, commit `.env.local`, or expose the bot token. Open the deployment's root URL over HTTPS.
+Connect the repository to Netlify with the repository root as the base directory. `netlify.toml` configures the build command, `dist` publish directory, functions directory, and `/api/invitation` route. Add the four variables above in Netlify site environment settings and redeploy. They are server-only: never prefix them with `VITE_`, commit `.env.local`, or expose the bot token. Open the deployment's root URL over HTTPS.
 
 Every page load starts at the PIN screen. Verification issues a short-lived signed authorization held only in page memory, so refreshes and new openings require the PIN again. The PIN is checked on the server. An eight-digit birthday is guessable by someone who knows it; this is a personal invitation, not strong authentication. No responses are stored in a database.
 
