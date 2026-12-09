@@ -1,0 +1,4 @@
+export const invitation = {date:'12 DECEMBER 2026', fullDate:'Saturday, 12 December 2026', nickname:'beautiful', restaurants:[
+{id:'ong',label:'THE ROMANTIC ONE',experience:'Under the Stars',name:'Mr. Ong',cuisine:'Singaporean',description:'An intimate dinner by the water, exotic flavours and a little escape from the world.',image:'/images/mrong.webp', motif:'water'},
+{id:'focaccia',label:'THE CLASSY ONE',experience:'That’s Amore',name:'Focaccia',cuisine:'Italian',description:'A taste of Italy, elegant surroundings and absolutely no reason to rush the evening.',image:'/images/focaccia.webp',motif:'arches'},
+{id:'koox',label:'THE WILD ONE',experience:'Above the City',name:'KooX',cuisine:'Japanese-inspired',description:'City lights, incredible food and a night we won’t want to end.',image:'/images/koox.avif',motif:'city'}]};
