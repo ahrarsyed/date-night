@@ -46,7 +46,8 @@ export default async function handler(request: Request): Promise<Response> {
     if (data.action !== 'select' || typeof data.restaurant !== 'string') return json(400, {error: 'Invalid request'});
 
     const restaurant = invitation.restaurants.find(item => item.id === data.restaurant);
-    if (!restaurant) return json(400, {error: 'Invalid restaurant'});
+    const name = data.restaurant === 'custom' && typeof data.customName === 'string' ? data.customName.trim() : restaurant?.name;
+    if (!name || name.length > 100 || /[\r\n]/.test(name)) return json(400, {error: 'Please enter a valid restaurant name.'});
     if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
       return json(503, {error: 'Your choice could not be sent. Please try again later.'});
     }
@@ -59,7 +60,7 @@ export default async function handler(request: Request): Promise<Response> {
     const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: TELEGRAM_CHAT_ID, text: `Project Date Night ♡\nShe chose ${restaurant.name}!\n${timestamp} IST`}),
+      body: JSON.stringify({chat_id: TELEGRAM_CHAT_ID, text: `Project Date Night ♡\nShe chose ${name}!\nDinner: 7:30 PM IST\nSelected: ${timestamp} IST`}),
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) return json(502, {error: 'Your choice could not be sent. Please try again.'});
